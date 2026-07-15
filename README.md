@@ -1,6 +1,6 @@
-# SimWatch
+# Enterprise Server Simulator
 
-SimWatch is a synthetic enterprise monitoring platform. A Python simulator continuously generates realistic activity for a fake company — user logins, developer commits and deployments, server metrics, API gateway traffic — and injects configurable anomalies (brute force, credential stuffing, privilege escalation, data exfiltration, lateral movement, and more). A background analytics engine detects those anomalies in real time, and a React dashboard visualizes servers, users, developers, incidents, and findings as they happen.
+This is a enterprise server monitoring platform Simulator. A Python simulator continuously generates realistic activity for a fake company — user logins, developer commits and deployments, server metrics, API gateway traffic — and injects configurable anomalies (brute force, credential stuffing, privilege escalation, data exfiltration, lateral movement, and more). A background analytics engine detects those anomalies in real time, and a React dashboard visualizes servers, users, developers, incidents, and findings as they happen.
 
 It's built to look and behave like a real observability/security monitoring stack, without needing any real infrastructure or user data behind it — useful for demoing dashboards, testing detection logic, or experimenting with time-series data at a realistic scale.
 
@@ -10,16 +10,16 @@ It's built to look and behave like a real observability/security monitoring stac
 - **Database** — TimescaleDB (Postgres + time-series extension)
 - **Analytics engine** — Python background thread running anomaly detectors (brute force, off-hours access, impossible travel, lateral movement, data exfiltration, privilege escalation, and more) on a fixed cadence
 - **API** — FastAPI, serves REST endpoints and a Server-Sent Events live feed
-- **Dashboard** — React + Vite + Tailwind + Recharts, served via nginx
+- **Dashboard** — React + Vite + Tailwind + Recharts, served via nginx built using claude code
 - **Orchestration** — Docker Compose
 
 ## Architecture
 
 ```
-┌─────────────┐     ┌───────────────┐     ┌─────────┐     ┌───────────┐
-│  simulator  │────▶│  TimescaleDB  │◀────│   api   │◀────│ dashboard │
-│ + analytics │     │  (Postgres)   │     │(FastAPI)│     │  (React)  │
-└─────────────┘     └───────────────┘     └─────────┘     └───────────┘
+┌─────────────┐      ┌───────────────┐     ┌─────────┐     ┌───────────┐
+│  simulator  │────> │  TimescaleDB  │────>│   api   │────>│ dashboard │
+│ + analytics │      │  (Postgres)   │     │(FastAPI)│     │  (React)  │
+└─────────────┘      └───────────────┘     └─────────┘     └───────────┘
 ```
 
 Four services run together via Docker Compose:
@@ -35,8 +35,7 @@ Four services run together via Docker Compose:
 
 1. Clone the repo:
    ```
-   git clone <your-repo-url>
-   cd sim-project
+   git clone https://github.com/KMorgan80/Enterprise-Server-Sim
    ```
 2. Copy the example environment file and adjust if you want:
    ```
@@ -54,12 +53,6 @@ docker compose down
 ```
 
 Add `-v` to also wipe the database volume and start fresh next time.
-
-If something seems stale after pulling changes, force a clean rebuild:
-```
-docker compose build --no-cache
-docker compose up
-```
 
 ## Project structure
 
